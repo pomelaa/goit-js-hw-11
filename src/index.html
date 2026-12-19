@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frame · Image search</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234e66ef'/%3E%3Ccircle cx='21' cy='10' r='3' fill='white'/%3E%3Cpath d='M4 24L13 12 19 20 23 16 29 24Z' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="./" aria-label="Frame home">
+        <svg width="35" height="35" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#4e66ef" />
+          <circle cx="21" cy="10" r="3" fill="white" />
+          <path d="M4 24L13 12 19 20 23 16 29 24Z" fill="white" />
+        </svg>
+        Frame
+      </a>
+      <a
+        class="credit"
+        href="https://pixabay.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Powered by <strong>Pixabay</strong>
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path d="M4 12 12 4M4 4h8v8" />
+        </svg>
+      </a>
+    </header>
+    <main>
+      <section class="search-panel" aria-label="Image search">
+        <div class="intro">
+          <div class="prints" aria-hidden="true"><span></span></div>
+          <h1>Find your next photo<span>.</span></h1>
+        </div>
+
+        <form class="form">
+          <label>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="10.5" cy="10.5" r="7.5" />
+              <path d="m16 16 5 5" />
+            </svg>
+            <input
+              type="text"
+              name="search-text"
+              placeholder="Search images..."
+              aria-label="Search images"
+              maxlength="100"
+              required
+            />
+          </label>
+          <button type="submit">Search</button>
+        </form>
+
+        <div class="suggestions">
+          Try
+          <button type="button">Mountains</button>
+          <button type="button">Ocean</button>
+          <button type="button">Flowers</button>
+          <button type="button">Cities</button>
+        </div>
+      </section>
+
+      <div class="loader" role="status" aria-label="Loading images"></div>
+      <ul class="gallery" aria-label="Search results" aria-live="polite"></ul>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
