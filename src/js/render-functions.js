@@ -8,6 +8,13 @@ const lightbox = GLightbox({
   loop: true,
 });
 
+// GLightbox підтримує HTML у підписах. Показуємо теги Pixabay як текст.
+lightbox.on('slide_before_load', ({ slideConfig, trigger }) => {
+  const caption = document.createElement('span');
+  caption.textContent = trigger.dataset.description;
+  slideConfig.description = caption.innerHTML;
+});
+
 export function createGallery(images) {
   const cards = images.map(
     ({
@@ -26,6 +33,7 @@ export function createGallery(images) {
       link.className = 'gallery-link';
       link.href = largeImageURL;
       link.dataset.type = 'image';
+      link.setAttribute('data-description', tags);
 
       const image = document.createElement('img');
       image.className = 'gallery-image';

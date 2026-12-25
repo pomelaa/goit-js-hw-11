@@ -1,14 +1,9 @@
 import axios from 'axios';
 
-const apiKey = import.meta.env.VITE_PIXABAY_API_KEY?.trim();
 const cache = new Map();
 const cacheTime = 24 * 60 * 60 * 1000;
 
 export function getImagesByQuery(query) {
-  if (!apiKey) {
-    return Promise.reject(new Error('MISSING_API_KEY'));
-  }
-
   const cached = cache.get(query);
   if (cached && Date.now() < cached.expiresAt) {
     return Promise.resolve(cached.data);
@@ -17,7 +12,7 @@ export function getImagesByQuery(query) {
   return axios
     .get('https://pixabay.com/api/', {
       params: {
-        key: apiKey,
+        key: '59268213-c575a079f3309246a432a4648',
         q: query,
         image_type: 'photo',
         orientation: 'horizontal',
